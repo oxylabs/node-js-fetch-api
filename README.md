@@ -8,6 +8,17 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
+- [What is Fetch API](#what-is-fetch-api)
+- [How to use Fetch API](#how-to-use-fetch-api)
+- [HTTP headers in Fetch API](#http-headers-in-fetch-api)
+- [Sending POST requests](#sending-post-requests)
+- [Axios vs Fetch API](#axios-vs-fetch-api)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
 ## What is Fetch API
 
 Fetch API is an application programming interface for fetching network resources. It facilitates making HTTP requests such as GET, POST, etc. 
@@ -264,3 +275,58 @@ As evident from the examples above, here are the differences between Axios and F
 * Fetch API does not support interceptors, while Axios does.
 
 * Fetch API allows streaming of a response, while Axios doesn’t.
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| A GET request | `fetch()` returning a promise, and `await response.json()` |
+| A POST request | A JSON body sent with `method`, `headers` and `body` |
+| Custom headers | Setting User-Agent, Accept and authorization headers on a request |
+| Reading the response | Status checking, and the difference between `.json()` and `.text()` |
+| Axios compared | Where Axios still saves code, and where native fetch is enough |
+| Node versions | `--experimental-fetch` on 17.5, and native availability from Node 18 |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=node-js-fetch-api&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Do I still need `node-fetch`?
+
+Not on a current Node. Fetch landed behind `--experimental-fetch` in 17.5 and is available without a flag from Node 18 onward. `node-fetch` remains useful only for older runtimes.
+
+### Why doesn't `fetch()` throw on a 404?
+
+Because it rejects only on network failure, not on HTTP error status. Check `response.ok` or `response.status` yourself and throw from there.
+
+### How do I send JSON?
+
+Set `method: 'POST'`, put `'Content-Type': 'application/json'` in `headers`, and pass `JSON.stringify(data)` as `body`. The [Sending POST requests](#sending-post-requests) section has the full call.
+
+### Fetch or Axios?
+
+Fetch is built in and has no dependency to maintain. Axios still gives you interceptors, automatic JSON parsing, timeouts and progress events without writing them. The [comparison](#axios-vs-fetch-api) section weighs both.
+
+### Can I use fetch for web scraping?
+
+For static pages, yes — fetch the HTML and parse it. It will not run the page's own JavaScript, so content rendered in the browser is missing. [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=node-js-fetch-api&groupid=877) renders the page and returns finished HTML or structured JSON instead.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=node-js-fetch-api&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=node-js-fetch-api&groupid=877)
+- [JavaScript web scraping](https://oxylabs.io/blog/javascript-web-scraping?utm_source=github&utm_medium=referral&utm_content=node-js-fetch-api&groupid=877) — the wider guide
+- [Proxies with node-fetch](https://github.com/oxylabs/proxies-with-node-fetch) — routing fetch traffic through a proxy
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=node-js-fetch-api&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=node-js-fetch-api&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
